@@ -1,0 +1,181 @@
+/* ====================================================================
+   PROYECTO FERIA DE CIENCIAS - COLEGIO CELESTIN FREINET
+   Módulo 3.2: Estilos CSS de la Calculadora
+   Descripción: Aquí definimos los colores, márgenes y el diseño visual.
+==================================================================== */
+
+/* 1. VARIABLES GLOBALES (Para mantener consistencia en los colores) */
+:root {
+    --color-fondo: #f0f4f8;      /* Azul muy claro para el fondo */
+    --color-primario: #025385;   /* Azul institucional/científico */
+    --color-secundario: #037bb5; /* Azul más claro para botones */
+    --color-texto: #333333;      /* Gris oscuro para leer mejor que el negro puro */
+    --color-blanco: #ffffff;
+    --borde-radio: 8px;          /* Bordes redondeados para un look moderno */
+}
+
+/* 2. ESTILOS GENERALES DEL CUERPO (Body) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Letra limpia */
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center; /* Centra el contenido horizontalmente */
+}
+
+/* 3. CAJA PRINCIPAL (Contenedor que envuelve todo) */
+.contenedor {
+    background-color: var(--color-blanco);
+    width: 100%;
+    max-width: 600px; /* Evita que se estire demasiado en pantallas grandes */
+    padding: 30px;
+    border-radius: var(--borde-radio);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave para efecto 3D */
+}
+
+/* 4. ENCABEZADO */
+header {
+    text-align: center;
+    border-bottom: 2px solid var(--color-primario);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+/* ⬇️⬇️ NUEVA REGLA PARA EL LOGO ⬇️⬇️ */
+#logo_colegio {
+    height: 80px;            /* Controlamos la altura para que no sea gigante */
+    border-radius: 50%;      /* Hace que el logo sea circular para un look clásico */
+    margin-bottom: 10px;     /* Espacio entre el logo y el título h1 */
+}
+
+header h1 {
+    color: var(--color-primario);
+    margin: 0 0 5px 0;
+}
+
+
+header {
+    text-align: center;
+    border-bottom: 2px solid var(--color-primario);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+header h1 {
+    color: var(--color-primario);
+    margin: 0 0 5px 0;
+}
+
+header p {
+    color: #666;
+    font-size: 0.9em;
+    margin: 0;
+}
+
+/* 5. SECCIÓN DEL FORMULARIO (Donde se escriben los datos) */
+.formulario {
+    display: flex;
+    flex-direction: column; /* Apila los elementos hacia abajo */
+    gap: 15px; /* Espacio entre cada campo */
+    margin-bottom: 25px;
+}
+
+.grupo-entrada {
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-entrada label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Estilo de las cajas de texto y números */
+.grupo-entrada input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--borde-radio);
+    font-size: 16px;
+    transition: border-color 0.3s; /* Animación suave al hacer clic */
+}
+
+/* Cuando el usuario hace clic en la caja de texto */
+.grupo-entrada input:focus {
+    border-color: var(--color-primario);
+    outline: none; /* Quita el borde feo por defecto del navegador */
+}
+
+/* 6. ESTILOS DE LOS BOTONES */
+button {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: var(--borde-radio);
+    cursor: pointer; /* Cambia el ratón a una "manito" */
+    transition: background-color 0.3s; /* Animación de color */
+}
+
+/* Cuando el ratón pasa por encima del botón */
+button:hover {
+    background-color: var(--color-secundario);
+}
+
+.btn-secundario {
+    background-color: #d9534f; /* Color rojo suave para el botón de reiniciar */
+    margin-top: 15px;
+    width: 100%;
+}
+
+.btn-secundario:hover {
+    background-color: #c9302c;
+}
+
+/* 7. SECCIÓN DEL HISTORIAL (Lista de elementos) */
+.historial {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: var(--borde-radio);
+    margin-bottom: 20px;
+}
+
+.historial h3 {
+    margin-top: 0;
+    color: var(--color-primario);
+}
+
+ul {
+    list-style-type: none; /* Quita los puntos por defecto de las listas */
+    padding: 0;
+    margin: 0;
+}
+
+ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+/* 8. SECCIÓN DEL RESULTADO FINAL */
+.resultado {
+    text-align: center;
+    background-color: #e3f2fd; /* Azul súper clarito de fondo */
+    padding: 20px;
+    border-radius: var(--borde-radio);
+    border: 2px dashed var(--color-primario); /* Borde punteado estilo científico */
+}
+
+.resultado h2 {
+    margin: 0;
+    color: #111;
+}
+
+/* El número del peso total lo hacemos más grande y destacado */
+#pesoTotal {
+    color: var(--color-primario);
+    font-size: 1.3em;
+}

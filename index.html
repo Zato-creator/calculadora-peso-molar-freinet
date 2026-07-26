@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Peso Molar - Celestin Freinet</title>
+    
+    </head>
+    <link rel="stylesheet" href="style.css">
+<body>
+
+    <div class="contenedor">
+        
+       <header>
+            <img src="image/Logo del colegio campestre celestin freinet.jpg" id="logo_colegio" alt="Logo Colegio Celestin Freinet">
+            
+            <h1>Calculadora de Peso Molar</h1>
+            <p>Feria de Ciencias - Colegio Campestre Celestin Freinet (Grados 8º y 10º)</p>
+        </header>
+
+        <section class="formulario">
+            <div class="grupo-entrada">
+                <label for="simbolo">Símbolo del Elemento (Ej: H, O, Na):</label>
+                <input type="text" id="simbolo" placeholder="Ej. H" autocomplete="off">
+            </div>
+
+            <div class="grupo-entrada">
+                <label for="cantidad">Cantidad de átomos:</label>
+                <input type="number" id="cantidad" min="1" value="1">
+            </div>
+
+            <button id="btnAgregar">Agregar al Compuesto</button>
+        </section>
+
+        <section class="historial">
+            <h3>Elementos añadidos:</h3>
+            <ul id="listaElementos">
+                </ul>
+        </section>
+
+        <section class="resultado">
+            <h2>Masa Molar Total: <span id="pesoTotal">0.000</span> g/mol</h2>
+            <button id="btnReiniciar" class="btn-secundario">Reiniciar Calculadora</button>
+        </section>
+
+    </div>
+    <script src="script.js"></script>
+    </body>
+</html>
