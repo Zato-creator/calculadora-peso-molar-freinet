@@ -16,23 +16,39 @@
 
 /* 2. ESTILOS GENERALES DEL CUERPO (Body) */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Letra limpia */
-    background-color: var(--color-fondo);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* ⬇️ Fondo con imagen y una capa azul semitransparente para no perder legibilidad */
+    background-image: linear-gradient(rgba(2, 83, 133, 0.7), rgba(2, 83, 133, 0.8)), url('image/fondo_quimica.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     color: var(--color-texto);
     margin: 0;
     padding: 20px;
     display: flex;
-    justify-content: center; /* Centra el contenido horizontalmente */
+    justify-content: center;
+    align-items: center; /* Centra verticalmente */
+    min-height: 100vh;   /* Asegura que el fondo ocupe toda la pantalla */
+}
+
+/* ⬇️ NUEVO: Creación de la animación de entrada */
+@keyframes aparecerSuave {
+    0% { opacity: 0; transform: translateY(-40px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 
 /* 3. CAJA PRINCIPAL (Contenedor que envuelve todo) */
 .contenedor {
-    background-color: var(--color-blanco);
+    background-color: rgba(255, 255, 255, 0.95); /* Blanco ligeramente transparente (Efecto Cristal) */
     width: 100%;
-    max-width: 600px; /* Evita que se estire demasiado en pantallas grandes */
+    max-width: 600px;
     padding: 30px;
     border-radius: var(--borde-radio);
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave para efecto 3D */
+    box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada 3D */
+    backdrop-filter: blur(8px); /* Efecto moderno de desenfoque detrás de la caja */
+    
+    /* ⬇️ Aplicamos la animación al contenedor */
+    animation: aparecerSuave 0.8s ease-out;
 }
 
 /* 4. ENCABEZADO */
@@ -116,23 +132,26 @@ button {
     font-size: 16px;
     font-weight: bold;
     border-radius: var(--borde-radio);
-    cursor: pointer; /* Cambia el ratón a una "manito" */
-    transition: background-color 0.3s; /* Animación de color */
+    cursor: pointer;
+    transition: all 0.3s ease; /* ⬇️ Transición fluida para todas las animaciones */
 }
 
-/* Cuando el ratón pasa por encima del botón */
+/* ⬇️ NUEVO: Animación dinámica al pasar el ratón */
 button:hover {
     background-color: var(--color-secundario);
+    transform: scale(1.03); /* El botón crece un 3% */
+    box-shadow: 0px 5px 15px rgba(3, 123, 181, 0.4); /* Sombra brillante */
 }
 
 .btn-secundario {
-    background-color: #d9534f; /* Color rojo suave para el botón de reiniciar */
+    background-color: #d9534f;
     margin-top: 15px;
     width: 100%;
 }
 
 .btn-secundario:hover {
     background-color: #c9302c;
+    box-shadow: 0px 5px 15px rgba(217, 83, 79, 0.4);
 }
 
 /* 7. SECCIÓN DEL HISTORIAL (Lista de elementos) */
@@ -149,15 +168,22 @@ button:hover {
 }
 
 ul {
-    list-style-type: none; /* Quita los puntos por defecto de las listas */
+    list-style-type: none;
     padding: 0;
     margin: 0;
+}
+
+/* ⬇️ NUEVO: Animación para cuando un nuevo elemento se añade a la lista */
+@keyframes deslizarItem {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 ul li {
     padding: 8px 0;
     border-bottom: 1px solid #ddd;
     font-size: 15px;
+    animation: deslizarItem 0.4s ease-out; /* ⬇️ Se activa al insertar con JavaScript */
 }
 
 /* 8. SECCIÓN DEL RESULTADO FINAL */
